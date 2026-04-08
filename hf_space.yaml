@@ -1,0 +1,11 @@
+title: Investment RL Environment
+emoji: 📈
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_file: /app/env/server/app.py
+pinned: false
+space_id: openenv-investment-rl
+
+# Enable GPU if available but it's optional
+# gpuType: t4

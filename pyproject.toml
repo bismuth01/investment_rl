@@ -1,0 +1,50 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree.
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openenv-investment_rl"
+version = "0.1.0"
+description = "News-driven macro investment RL environment for OpenEnv"
+requires-python = ">=3.10"
+dependencies = [
+    # Core OpenEnv runtime
+    "openenv-core[core]>=0.2.2",
+    # News and financial data APIs
+    "newsapi-python>=0.1.3",
+    "yfinance>=0.2.33",
+    # LLM integration
+    "openai>=1.0.0",
+    # Data handling
+    "pandas>=2.0.0",
+    "pydantic>=2.0.0",
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+    "tqdm>=4.66.0",
+    # Server
+    "uvicorn>=0.24.0",
+    "fastapi>=0.104.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+# Server entry point - enables running via: uv run --project . server
+# or: python -m investment_rl.server.app
+server = "investment_rl.server.app:main"
+
+[tool.setuptools]
+include-package-data = true
+packages = ["investment_rl", "investment_rl.server"]
+package-dir = { "investment_rl" = ".", "investment_rl.server" = "server" }
