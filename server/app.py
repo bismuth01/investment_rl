@@ -111,14 +111,10 @@ def main(host: str = "0.0.0.0", port: int = 8000):
     """
     import uvicorn
 
-    uvicorn.run(app, host=host, port=port, log_level="info")
+    env_host = os.getenv("HOST", host)
+    env_port = int(os.getenv("PORT", str(port)))
+    uvicorn.run(app, host=env_host, port=env_port, log_level="info")
 
 
 if __name__ == "__main__":
-    import argparse
-
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--host", type=str, default="0.0.0.0")
-    args = parser.parse_args()
-    main(host=args.host, port=args.port)
+    main()
